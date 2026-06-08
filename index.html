@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>NexusFlow | Inovação Digital</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, 'Inter', sans-serif;
+            background: linear-gradient(145deg, #f6f9fc 0%, #eef2f5 100%);
+            color: #1a2a3a;
+            scroll-behavior: smooth;
+        }
+
+        /* animações globais */
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleGlow {
+            0% {
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            }
+            50% {
+                box-shadow: 0 20px 35px rgba(0, 120, 255, 0.2);
+            }
+            100% {
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            }
+        }
+
+        @keyframes btnPulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.03);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* navegação moderna */
+        .navbar {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(0, 110, 255, 0.2);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0A66C2, #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            cursor: default;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #1f2e3a;
+            transition: 0.2s;
+            font-size: 1.05rem;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, #0A66C2, #38bdf8);
+            transition: width 0.25s ease;
+            border-radius: 3px;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: #0A66C2;
+        }
+
+        /* container principal */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem 5% 4rem;
+        }
+
+        /* PÁGINA HOME - blocos dinâmicos */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            margin-bottom: 4rem;
+            animation: fadeInUp 0.7s ease-out;
+        }
+
+        .hero-text {
+            flex: 1.2;
+        }
+
+        .hero-text h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            background: linear-gradient(125deg, #1e3c72, #2b6eaf);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: #2c3e4e;
+            margin-bottom: 2rem;
+            line-height: 1.5;
+        }
+
+        .btn-dynamic {
+            display: inline-block;
+            padding: 0.9rem 2.2rem;
+            background: linear-gradient(95deg, #0A66C2, #3b82f6);
+            color: white;
+            font-weight: 600;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: 0.2s;
+            box-shadow: 0 8px 18px rgba(10, 102, 194, 0.3);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            animation: btnPulse 1.8s infinite ease-in-out;
+        }
+
+        .btn-dynamic:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(10, 102, 194, 0.4);
+            background: linear-gradient(95deg, #0a5cb0, #2b6ef0);
+        }
+
+        .hero-image {
+            flex: 1;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.25);
+            transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .hero-image:hover {
+            transform: scale(1.02);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* seção de blocos (cards) */
+        .section-title {
+            font-size: 2rem;
+            margin: 2.5rem 0 1.8rem;
+            font-weight: 700;
+            border-left: 6px solid #0A66C2;
+            padding-left: 1.2rem;
+            color: #0f2b3b;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 2.2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(2px);
+            border-radius: 32px;
+            padding: 1.8rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+
+        .card:hover {
+            transform: translateY(-12px);
+            background: white;
+            box-shadow: 0 28px 36px -14px rgba(0, 85, 150, 0.25);
+            border-color: #cbdffc;
+        }
+
+        .card-icon {
+            font-size: 2.6rem;
+            background: linear-gradient(145deg, #eef5ff, #e0eafc);
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 24px;
+            margin-bottom: 1.2rem;
+        }
+
+        .card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .card p {
+            color: #2d4a6b;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-btn {
+            background: transparent;
+            border: none;
+            color: #0A66C2;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .card-btn:hover {
+            gap: 12px;
+            color: #054a8a;
+        }
+
+        /* PÁGINA CONTATO (formulário para admin) */
+        .contact-area {
+            background: white;
+            border-radius: 48px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+            margin-top: 1rem;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #1e3b4f;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border-radius: 28px;
+            border: 1.5px solid #e2edf7;
+            background: #fefefe;
+            font-family: inherit;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+        }
+
+        textarea {
+            border-radius: 28px;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #1e2f4b, #0f2b3f);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 44px;
+            font-weight: bold;
+            color: white;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-submit:hover {
+            background: linear-gradient(135deg, #0f2b3f, #0A2540);
+            transform: scale(0.98);
+        }
+
+        .success-message {
+            background: #dff9e6;
+            color: #1c6e3c;
+            padding: 1rem;
+            border-radius: 30px;
+            margin-top: 1.2rem;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* footer simples */
+        footer {
+            background: #0f202c;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            font-size: 0.85rem;
+        }
+
+        /* responsivo */
+        @media (max-width: 800px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-text h1 {
+                font-size: 2.4rem;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .full-width {
+                grid-column: span 1;
+            }
+            .contact-area {
+                padding: 1.5rem;
+            }
+        }
+
+        /* página ativa pelo JS */
+        .page {
+            display: none;
+        }
+
+        .page.active-page {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">✨ NexusFlow</div>
+    <ul class="nav-links">
+        <li><a href="#" data-page="home" class="nav-link active">Home</a></li>
+        <li><a href="#" data-page="contact" class="nav-link">Contato (Admin)</a></li>
+    </ul>
+</nav>
+
+<main class="container">
+    <!-- PÁGINA HOME -->
+    <div id="home-page" class="page active-page">
+        <!-- Hero com imagem online -->
+        <div class="hero">
+            <div class="hero-text">
+                <h1>Transformamos ideias em impacto digital</h1>
+                <p>Soluções inteligentes, design imersivo e tecnologia de ponta para impulsionar seu negócio. Explore blocos dinâmicos e interatividade.</p>
+                <a href="#" id="ctaExplore" class="btn-dynamic">Descobrir soluções →</a>
+            </div>
+            <div class="hero-image">
+                <img src="https://picsum.photos/id/20/700/500" alt="Ambiente de trabalho criativo" loading="lazy">
+            </div>
+        </div>
+
+        <div class="section-title">⚡ Áreas de atuação</div>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">🚀</div>
+                <h3>Estratégia Digital</h3>
+                <p>Consultoria de ponta a ponta para acelerar sua presença online. Dados, criatividade e performance.</p>
+                <button class="card-btn" data-info="Estratégia Digital: Análise de mercado, SEO e campanhas hiper personalizadas.">Saber mais →</button>
+            </div>
+            <div class="card">
+                <div class="card-icon">🎨</div>
+                <h3>UI/UX Imersivo</h3>
+                <p>Experiências que encantam e convertem. Design centrado no usuário com prototipagem interativa.</p>
+                <button class="card-btn" data-info="UI/UX: Criação de interfaces vivas, testes A/B e acessibilidade inclusiva.">Saber mais →</button>
+            </div>
+            <div class="card">
+                <div class="card-icon">📊</div>
+                <h3>Insight Analytics</h3>
+                <p>Dashboards inteligentes e machine learning para decisões baseadas em dados reais.</p>
+                <button class="card-btn" data-info="Insights: Dashboards em tempo real, predição de tendências e relatórios automáticos.">Saber mais →</button>
+            </div>
+        </div>
+
+        <div class="section-title">🌐 Projetos recentes</div>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">🏆</div>
+                <h3>Fintech Vision</h3>
+                <p>Plataforma bancária com segurança de ponta e UX revolucionária. +200k usuários ativos.</p>
+                <button class="card-btn" data-info="Fintech Vision: Case de sucesso com redução de 40% no tempo de onboarding.">detalhes</button>
+            </div>
+            <div class="card">
+                <div class="card-icon">🛍️</div>
+                <h3>EcoMarket</h3>
+                <p>E-commerce sustentável com integração ESG. Aumento de 87% em conversões.</p>
+                <button class="card-btn" data-info="EcoMarket: Gamificação e rastreamento de carbono engajaram comunidade.">detalhes</button>
+            </div>
+            <div class="card">
+                <div class="card-icon">🤖</div>
+                <h3>Automação IA</h3>
+                <p>Chatbots e fluxos automatizados para atendimento humanizado 24/7.</p>
+                <button class="card-btn" data-info="Automação IA: Redução de 60% no custo de suporte, satisfação 98%.">detalhes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PÁGINA CONTATO (para administrador) -->
+    <div id="contact-page" class="page">
+        <div class="contact-area">
+            <h2 style="margin-bottom: 1rem; font-size: 1.9rem;">📬 Área do Administrador</h2>
+            <p style="margin-bottom: 2rem; color: #2b4f6c;">Preencha o formulário oficial. As mensagens são enviadas diretamente para o painel de controle administrativo.</p>
+            <form id="adminContactForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Nome completo *</label>
+                        <input type="text" id="nome" placeholder="Admin / Responsável" required>
+                    </div>
+                    <div class="form-group">
+                        <label>E-mail corporativo *</label>
+                        <input type="email" id="email" placeholder="admin@nexusflow.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Setor / Departamento</label>
+                        <select id="departamento">
+                            <option value="TI">Tecnologia da Informação</option>
+                            <option value="Marketing">Marketing Digital</option>
+                            <option value="Operações">Operações</option>
+                            <option value="Diretoria">Diretoria</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Prioridade</label>
+                        <select id="prioridade">
+                            <option value="Baixa">Baixa</option>
+                            <option value="Média" selected>Média</option>
+                            <option value="Alta">Alta (Urgente)</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Mensagem administrativa *</label>
+                        <textarea rows="4" id="mensagem" placeholder="Descreva sua solicitação, feedback ou necessidade técnica..."></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit">📨 Enviar para o Admin</button>
+                <div id="formFeedback" class="success-message hidden"></div>
+            </form>
+        </div>
+        <!-- Bloco decorativo com dinamismo extra -->
+        <div style="margin-top: 2rem; text-align: center; font-size: 0.85rem; background: #eef2fa; border-radius: 48px; padding: 1rem;">
+            🔒 Sistema seguro | Mensagens capturadas e registradas em ambiente administrativo simulado.
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>© 2025 NexusFlow — Design dinâmico com blocos interativos | Tecnologia de ponta</p>
+    <p style="margin-top: 0.5rem;">📧 contato@nexusflow.com | 📍 Inovação sem limites</p>
+</footer>
+
+<script>
+    // --- Navegação entre páginas (Home e Contato) + persistência de estado ativo ---
+    const homePage = document.getElementById('home-page');
+    const contactPage = document.getElementById('contact-page');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    
+    function switchPage(pageId) {
+        // esconde todas as paginas
+        homePage.classList.remove('active-page');
+        contactPage.classList.remove('active-page');
+        
+        if (pageId === 'home') {
+            homePage.classList.add('active-page');
+        } else if (pageId === 'contact') {
+            contactPage.classList.add('active-page');
+        }
+        
+        // atualiza classe active no menu
+        navLinks.forEach(link => {
+            const linkPage = link.getAttribute('data-page');
+            if (linkPage === pageId) {
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
+            }
+        });
+        
+        // pequeno scroll suave ao topo ao trocar pagina
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const page = link.getAttribute('data-page');
+            if (page === 'home') switchPage('home');
+            else if (page === 'contact') switchPage('contact');
+        });
+    });
+    
+    // Botão CTA na home "Descobrir soluções" -> mostra alerta com estilo e redireciona para cards
+    const ctaExplore = document.getElementById('ctaExplore');
+    if (ctaExplore) {
+        ctaExplore.addEventListener('click', (e) => {
+            e.preventDefault();
+            // rolagem suave até a seção de cards (primeira .section-title)
+            const firstSection = document.querySelector('.section-title');
+            if (firstSection) {
+                firstSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            // mensagem interativa temporária com estilo
+            const tempMsg = document.createElement('div');
+            tempMsg.innerText = '✨ Explorando blocos dinâmicos! ✨';
+            tempMsg.style.position = 'fixed';
+            tempMsg.style.bottom = '30px';
+            tempMsg.style.left = '50%';
+            tempMsg.style.transform = 'translateX(-50%)';
+            tempMsg.style.backgroundColor = '#0A66C2';
+            tempMsg.style.color = 'white';
+            tempMsg.style.padding = '12px 24px';
+            tempMsg.style.borderRadius = '40px';
+            tempMsg.style.fontWeight = 'bold';
+            tempMsg.style.zIndex = '999';
+            tempMsg.style.boxShadow = '0 8px 25px rgba(0,0,0,0.2)';
+            tempMsg.style.backdropFilter = 'blur(8px)';
+            document.body.appendChild(tempMsg);
+            setTimeout(() => tempMsg.remove(), 2000);
+        });
+    }
+    
+    // --- BOTÕES DINÂMICOS DOS CARDS (exibir informações contextualizadas) ---
+    const allCardBtns = document.querySelectorAll('.card-btn');
+    allCardBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const info = btn.getAttribute('data-info') || "Mais informações em breve!";
+            // criar modal customizado leve
+            const modalDiv = document.createElement('div');
+            modalDiv.style.position = 'fixed';
+            modalDiv.style.top = '0';
+            modalDiv.style.left = '0';
+            modalDiv.style.width = '100%';
+            modalDiv.style.height = '100%';
+            modalDiv.style.backgroundColor = 'rgba(0,0,0,0.6)';
+            modalDiv.style.backdropFilter = 'blur(5px)';
+            modalDiv.style.display = 'flex';
+            modalDiv.style.alignItems = 'center';
+            modalDiv.style.justifyContent = 'center';
+            modalDiv.style.zIndex = '2000';
+            
+            const cardModal = document.createElement('div');
+            cardModal.style.backgroundColor = 'white';
+            cardModal.style.maxWidth = '450px';
+            cardModal.style.width = '80%';
+            cardModal.style.borderRadius = '40px';
+            cardModal.style.padding = '2rem';
+            cardModal.style.textAlign = 'center';
+            cardModal.style.boxShadow = '0 40px 50px -12px black';
+            cardModal.style.animation = 'fadeInUp 0.25s ease';
+            cardModal.innerHTML = `
+                <h3 style="margin-bottom: 1rem; color:#0A66C2;">🔍 Informação Dinâmica</h3>
+                <p style="margin-bottom: 1.5rem; line-height:1.4;">${info}</p>
+                <button id="closeModalBtn" style="background:#0A66C2; color:white; border:none; padding:0.7rem 1.5rem; border-radius:40px; cursor:pointer; font-weight:bold;">Fechar</button>
+            `;
+            modalDiv.appendChild(cardModal);
+            document.body.appendChild(modalDiv);
+            
+            const closeModal = () => modalDiv.remove();
+            document.getElementById('closeModalBtn')?.addEventListener('click', closeModal);
+            modalDiv.addEventListener('click', (e) => { if(e.target === modalDiv) closeModal(); });
+        });
+    });
+    
+    // --- FORMULÁRIO DE CONTATO (Admin) com validação e simulação de envio ---
+    const form = document.getElementById('adminContactForm');
+    const feedbackDiv = document.getElementById('formFeedback');
+    
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        // capturar campos
+        const nome = document.getElementById('nome').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const departamento = document.getElementById('departamento').value;
+        const prioridade = document.getElementById('prioridade').value;
+        const mensagem = document.getElementById('mensagem').value.trim();
+        
+        if (!nome || !email || !mensagem) {
+            showFeedback('❌ Por favor, preencha nome, e-mail e mensagem.', 'error');
+            return;
+        }
+        if (!email.includes('@') || !email.includes('.')) {
+            showFeedback('⚠️ E-mail inválido. Inclua @ e domínio.', 'error');
+            return;
+        }
+        
+        // Simulação de envio para o administrador
+        const dadosEnvio = {
+            nome, email, departamento, prioridade, mensagem,
+            timestamp: new Date().toLocaleString()
+        };
+        console.log('📩 [Admin] Nova mensagem recebida:', dadosEnvio);
+        
+        // Exibir mensagem de sucesso com estilo e limpar campos opcionais
+        showFeedback(`✅ Mensagem enviada com sucesso, ${nome}! O administrador irá responder em até 24h. (Prioridade: ${prioridade})`, 'success');
+        form.reset();
+        // resetar campos adicionais que não são reset automaticamente
+        document.getElementById('departamento').value = 'TI';
+        document.getElementById('prioridade').value = 'Média';
+        
+        // Efeito extra: animar o botão
+        const submitBtn = document.querySelector('.btn-submit');
+        submitBtn.style.transform = 'scale(0.97)';
+        setTimeout(() => { submitBtn.style.transform = ''; }, 200);
+    });
+    
+    function showFeedback(msg, type) {
+        feedbackDiv.classList.remove('hidden');
+        feedbackDiv.textContent = msg;
+        if (type === 'error') {
+            feedbackDiv.style.backgroundColor = '#ffe0db';
+            feedbackDiv.style.color = '#b13e3e';
+        } else {
+            feedbackDiv.style.backgroundColor = '#dff9e6';
+            feedbackDiv.style.color = '#1c6e3c';
+        }
+        setTimeout(() => {
+            feedbackDiv.classList.add('hidden');
+        }, 4000);
+    }
+    
+    // efeito extra nos cards ao carregar (já possuem animação)
+    // garantir que home esteja ativa se recarregar a pagina
+    if(!window.location.hash) {
+        switchPage('home');
+    }
+    
+    // Add algumas imagens online extras ou garantir que as imagens sejam sempre validas
+    // Já estamos usando picsum (confiável)
+    
+    // Adiciona interatividade com clique nos próprios cards mostrando um tooltip ou animação
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card => {
+        card.addEventListener('click', (e) => {
+            // apenas efeito de clique não conflita com botoes internos
+            if(e.target.classList.contains('card-btn')) return;
+            card.style.transform = 'scale(0.99)';
+            setTimeout(() => { card.style.transform = ''; }, 150);
+        });
+    });
+    
+    // adicional: hover dinâmico no logo
+    const logoEl = document.querySelector('.logo');
+    if(logoEl) {
+        logoEl.addEventListener('mouseenter', () => {
+            logoEl.style.textShadow = '0 0 6px rgba(59,130,246,0.5)';
+        });
+        logoEl.addEventListener('mouseleave', () => {
+            logoEl.style.textShadow = 'none';
+        });
+    }
+    
+    // pequeno console aviso ambiente dinâmico
+    console.log("Site NexusFlow carregado — design complexo com blocos, botões dinâmicos e área Admin.");
+</script>
+</body>
+</html>
